@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "web-open-arduino-controller",
-  "main": ".open-next/worker.js",
+  "main": "workers/app.ts",
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -16,5 +16,19 @@
   ],
   "images": {
     "binding": "IMAGES"
-  }
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BRIDGE_HUB",
+        "class_name": "BridgeHub"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1-bridge-hub",
+      "new_sqlite_classes": ["BridgeHub"]
+    }
+  ]
 }

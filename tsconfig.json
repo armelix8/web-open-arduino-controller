@@ -32,5 +32,11 @@
     ".next-local/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "workers",
+    "bridge/cloudflare",
+    "cloudflare-env.d.ts",
+    "worker-configuration.d.ts"
+  ]
 }
