@@ -18,7 +18,10 @@
 # next.js
 /.next/
 /.next-local/
+/.open-next/
 /out/
+.dev.vars
+cloudflare-env.d.ts
 
 # PWA generated
 /public/sw.js
@@ -55,3 +58,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/.wrangler/
