@@ -45,7 +45,7 @@ export function Sidebar() {
   return (
     <>
       <button
-        className="fixed z-50 rounded-xl border border-white/10 bg-slate-900/80 p-3 text-white backdrop-blur md:hidden"
+        className="fixed z-50 rounded-md border border-[var(--line)] bg-[var(--surface)] p-3 text-white md:hidden"
         style={{
           left: "max(1rem, env(safe-area-inset-left))",
           top: "max(1rem, env(safe-area-inset-top))",
@@ -58,25 +58,25 @@ export function Sidebar() {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/10 bg-slate-950/90 backdrop-blur-xl transition-transform md:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-[var(--line)] bg-[var(--background)] transition-transform md:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="border-b border-white/10 px-5 py-6">
-          <Link href="/connect" className="block" onClick={() => setOpen(false)}>
-            <div className="text-xs uppercase tracking-[0.2em] text-cyan-400/80">
-              Industrial PWA
-            </div>
-            <div className="mt-1 font-[family-name:var(--font-display)] text-xl font-semibold text-white">
+        <div className="border-b border-[var(--line)] px-5 py-6">
+          <Link href="/" className="block" onClick={() => setOpen(false)}>
+            <div className="text-xs uppercase tracking-[0.2em] text-amber-400/80">
               Open Arduino
             </div>
-            <div className="text-sm text-slate-400">Controller</div>
+            <div className="mt-1 font-[family-name:var(--font-display)] text-xl font-semibold text-white">
+              Controller
+            </div>
+            <div className="text-sm text-[var(--muted)]">Browser → board</div>
           </Link>
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs">
+          <div className="mt-4 flex items-center gap-2 rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-xs">
             <span className={cn("h-2 w-2 rounded-full", statusColor[status])} />
-            <span className="capitalize text-slate-300">{status}</span>
+            <span className="capitalize text-[var(--foreground)]">{status}</span>
             {device?.name && (
-              <span className="truncate text-slate-500">· {device.name}</span>
+              <span className="truncate text-[var(--muted)]">· {device.name}</span>
             )}
           </div>
         </div>
@@ -91,16 +91,16 @@ export function Sidebar() {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors",
+                  "relative flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors",
                   active
                     ? "text-white"
-                    : "text-slate-400 hover:bg-white/5 hover:text-white"
+                    : "text-[var(--muted)] hover:bg-white/5 hover:text-white"
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    className="absolute inset-0 rounded-xl bg-cyan-500/15 border border-cyan-400/20"
+                    className="absolute inset-0 rounded-md border border-amber-400/20 bg-amber-500/15"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -111,8 +111,8 @@ export function Sidebar() {
           })}
         </nav>
 
-        <div className="border-t border-white/10 p-3">
-          <div className="mb-2 px-1 text-[11px] uppercase tracking-wide text-slate-500">
+        <div className="border-t border-[var(--line)] p-3">
+          <div className="mb-2 px-1 text-[11px] uppercase tracking-wide text-[var(--muted)]">
             Mode
           </div>
           <ModeToggle />

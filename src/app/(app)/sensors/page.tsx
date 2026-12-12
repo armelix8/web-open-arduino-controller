@@ -13,7 +13,7 @@ export default function SensorsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[0.25em] text-cyan-400/80">
+          <p className="text-xs uppercase tracking-[0.25em] text-amber-400/80">
             Telemetry
           </p>
           <h1 className="page-title mt-2 text-3xl text-white md:text-4xl">

@@ -28,7 +28,7 @@ export function SensorDashboard() {
     return (
       <Card>
         <CardContent className="py-12 text-center text-slate-400">
-          Waiting for sensor data… Send <code className="text-cyan-300">TEMP?</code> or
+          Waiting for sensor data… Send <code className="text-amber-300">TEMP?</code> or
           enable Arduino telemetry.
         </CardContent>
       </Card>

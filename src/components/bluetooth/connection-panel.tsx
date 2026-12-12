@@ -231,9 +231,9 @@ export function ConnectionPanel() {
         </div>
 
         {ready && isIos && (
-          <div className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-50">
+          <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-50">
             <p className="font-medium">On your PC first</p>
-            <ol className="mt-2 list-decimal space-y-1 pl-4 text-cyan-100/90">
+            <ol className="mt-2 list-decimal space-y-1 pl-4 text-amber-100/90">
               <li>Open this app in Chrome</li>
               <li>Connect with BLE or Web Serial</li>
               <li>Turn on Share to iPhone</li>
@@ -256,8 +256,8 @@ export function ConnectionPanel() {
         )}
 
         {ready && support?.classicBt && transportKind === "classic-bt" && (
-          <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 px-4 py-3 text-xs text-slate-300">
-            <p className="font-medium text-cyan-100">Classic Bluetooth (HC-05 / HC-06)</p>
+          <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-xs text-slate-300">
+            <p className="font-medium text-amber-100">Classic Bluetooth (HC-05 / HC-06)</p>
             <ol className="mt-2 list-decimal space-y-1 pl-4 text-slate-400">
               <li>Pair the module in Windows Settings → Bluetooth (PIN often 1234)</li>
               <li>Confirm a COM port appears under More Bluetooth settings → COM ports</li>
@@ -361,13 +361,13 @@ export function ConnectionPanel() {
           <div className="space-y-2 rounded-xl border border-white/10 bg-black/20 px-3 py-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm text-slate-200">
-                <Share2 size={16} className="text-cyan-300" />
+                <Share2 size={16} className="text-amber-300" />
                 Share to devices
               </div>
               <Switch checked={sharing} onCheckedChange={toggleShare} />
             </div>
             {sharing && (
-              <div className="space-y-1 text-xs text-cyan-200/90">
+              <div className="space-y-1 text-xs text-amber-200/90">
                 <p>
                   Room{" "}
                   <span className="font-mono text-base tracking-widest text-white">
@@ -400,7 +400,7 @@ export function ConnectionPanel() {
         )}
 
         {transportKind === "bridge" && status === "connected" && (
-          <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 px-3 py-2 text-xs text-slate-300">
+          <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-xs text-slate-300">
             Room {bridgeRoom || "LOBBY"} · {remotePeers} peer
             {remotePeers === 1 ? "" : "s"} · host{" "}
             {hostOnline ? "online" : "offline"}

@@ -52,12 +52,12 @@ export function ControllerPicker() {
                 key={item.slug}
                 href={`/controller/${item.slug}`}
                 className={cn(
-                  "group flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 transition",
-                  "hover:border-cyan-400/30 hover:bg-cyan-400/5"
+                  "group flex items-start gap-3 rounded-md border border-[var(--line)] bg-[var(--surface)] p-4 transition",
+                  "hover:border-amber-400/30 hover:bg-amber-400/5"
                 )}
               >
                 <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-slate-950/60 text-xl"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[var(--line)] bg-[var(--background)] text-xl"
                   aria-hidden
                 >
                   {item.emoji}
@@ -67,7 +67,7 @@ export function ControllerPicker() {
                     <span className="font-medium text-white">{item.title}</span>
                     <ChevronRight
                       size={16}
-                      className="shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-cyan-300"
+                      className="shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-amber-300"
                     />
                   </span>
                   <span className="mt-1 block text-sm text-slate-400">

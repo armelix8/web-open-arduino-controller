@@ -2,17 +2,27 @@
 
 :root {
   --background: #070b14;
-  --foreground: #e2e8f0;
-  --panel: rgba(15, 23, 42, 0.72);
-  --accent: #22d3ee;
-  --accent-2: #38bdf8;
-  --danger: #f43f5e;
-  --success: #34d399;
+  --foreground: #e8edf7;
+  --surface: #0f1626;
+  --muted: #9aa7c0;
+  --line: #222d46;
+  --panel: #0f1626;
+  --accent: #ffb020;
+  --accent-ink: #1a1100;
+  --accent-2: #ffc44d;
+  --danger: #ff7b72;
+  --success: #4fd18b;
+  --warn: #ffb020;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-body);
   --font-mono: var(--font-mono);
 }
@@ -32,13 +42,10 @@ body {
 }
 
 body {
-  background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(34, 211, 238, 0.12), transparent 50%),
-    radial-gradient(900px 500px at 90% 0%, rgba(56, 189, 248, 0.1), transparent 45%),
-    radial-gradient(800px 400px at 50% 100%, rgba(14, 165, 233, 0.08), transparent 40%),
-    linear-gradient(180deg, #05080f 0%, #0a1220 50%, #070b14 100%);
+  background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Arial,
+    sans-serif;
   min-height: 100%;
   min-height: 100dvh;
   padding: env(safe-area-inset-top) env(safe-area-inset-right)
@@ -47,7 +54,7 @@ body {
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.35);
+  background: rgba(255, 176, 32, 0.35);
 }
 
 .app-shell {
@@ -56,8 +63,13 @@ body {
 }
 
 .page-title {
-  font-family: var(--font-display), Georgia, serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), "Arial Narrow", Arial, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 @media (pointer: coarse) {

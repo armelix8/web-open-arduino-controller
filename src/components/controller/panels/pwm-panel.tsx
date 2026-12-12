@@ -23,7 +23,7 @@ export function PwmPanel() {
       <CardContent className="space-y-4">
         <div className="flex justify-between text-sm text-slate-400">
           <span>Level</span>
-          <span className="text-cyan-300">{pwm}</span>
+          <span className="text-amber-300">{pwm}</span>
         </div>
         <Slider
           min={0}

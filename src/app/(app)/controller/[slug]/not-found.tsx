@@ -7,7 +7,7 @@ export default function ControllerNotFound() {
       <p className="text-slate-400">
         That controller does not exist. Pick one from the list.
       </p>
-      <Link href="/controller" className="text-cyan-300 underline">
+      <Link href="/controller" className="text-amber-300 underline">
         Back to controllers
       </Link>
     </div>

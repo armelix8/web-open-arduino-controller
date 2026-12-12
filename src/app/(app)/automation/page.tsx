@@ -39,13 +39,13 @@ const OPERATORS: Array<{ value: string; label: string }> = [
 ];
 
 const selectClass =
-  "flex h-10 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50";
+  "flex h-10 w-full rounded-md border border-[var(--line)] bg-black/30 px-3 py-2 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50";
 
 /** Renders a rule in the plain IF … THEN … format. */
 function RuleView({ rule }: { rule: AutomationRuleLike }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-xs">
-      <span className="rounded bg-cyan-500/20 px-1.5 py-0.5 font-semibold text-cyan-300">
+      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 font-semibold text-amber-300">
         IF
       </span>
       <span className="rounded bg-white/10 px-1.5 py-0.5 text-slate-200">
@@ -128,7 +128,7 @@ export default function AutomationPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs uppercase tracking-[0.25em] text-cyan-400/80">
+        <p className="text-xs uppercase tracking-[0.25em] text-amber-400/80">
           Rules Engine
         </p>
         <h1 className="page-title mt-2 text-3xl text-white md:text-4xl">
@@ -136,7 +136,7 @@ export default function AutomationPage() {
         </h1>
         <p className="mt-2 text-slate-400">
           Make your Arduino react automatically:{" "}
-          <span className="font-semibold text-cyan-300">IF</span> a sensor
+          <span className="font-semibold text-amber-300">IF</span> a sensor
           condition is met,{" "}
           <span className="font-semibold text-emerald-300">THEN</span> send a
           command.
@@ -172,8 +172,8 @@ export default function AutomationPage() {
                 <Input className="mt-1" name="name" defaultValue={defaults.name} required />
               </div>
 
-              <div className="space-y-3 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3">
-                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-cyan-300">
+              <div className="space-y-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-3">
+                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-amber-300">
                   IF (condition)
                   <InfoHint
                     label="IF"

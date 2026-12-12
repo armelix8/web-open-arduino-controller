@@ -1,25 +1,19 @@
 import type { Metadata, Viewport } from "next";
+import { Chakra_Petch, Hanken_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-const display = localFont({
-  src: [
-    { path: "../fonts/syne-500.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/syne-600.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/syne-700.woff2", weight: "700", style: "normal" },
-  ],
+const display = Chakra_Petch({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = localFont({
-  src: [
-    { path: "../fonts/space-grotesk-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/space-grotesk-500.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/space-grotesk-600.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/space-grotesk-700.woff2", weight: "700", style: "normal" },
-  ],
+const body = Hanken_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
 });
@@ -34,10 +28,10 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Web Open Arduino Controller",
+  title: "Open Arduino Controller",
   description:
-    "Progressive Web App to control Arduino devices via Web Bluetooth, Web Serial, Classic Bluetooth, and remote bridge",
-  applicationName: "Web Open Arduino Controller",
+    "Control Arduino boards from your browser over USB, Bluetooth or Wi-Fi. No install needed.",
+  applicationName: "Open Arduino Controller",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

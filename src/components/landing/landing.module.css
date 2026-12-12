@@ -9,8 +9,8 @@
   --ok: #4fd18b;
   --warn: #ffb020;
   --bad: #ff7b72;
-  --head: var(--font-landing-head), "Arial Narrow", Arial, sans-serif;
-  --body: var(--font-landing-body), system-ui, -apple-system, "Segoe UI", Arial,
+  --head: var(--font-display), "Arial Narrow", Arial, sans-serif;
+  --body: var(--font-body), system-ui, -apple-system, "Segoe UI", Arial,
     sans-serif;
 
   box-sizing: border-box;

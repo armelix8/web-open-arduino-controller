@@ -24,13 +24,13 @@ export function ControllerDetail({ slug }: { slug: ControllerSlug }) {
     return (
       <div className="space-y-6">
         <BackLink />
-        <div className="rounded-2xl border border-amber-400/20 bg-amber-400/5 p-5 text-sm text-slate-300">
+        <div className="rounded-md border border-amber-400/20 bg-amber-400/5 p-5 text-sm text-[var(--muted)]">
           <p className="font-medium text-amber-200">
             {def.title} is Advanced-only.
           </p>
           <p className="mt-2 text-slate-400">
             Switch to Advanced mode in the sidebar, or{" "}
-            <Link href="/controller" className="text-cyan-300 underline">
+            <Link href="/controller" className="text-amber-300 underline">
               pick another controller
             </Link>
             .
@@ -45,7 +45,7 @@ export function ControllerDetail({ slug }: { slug: ControllerSlug }) {
       <BackLink />
 
       <div>
-        <p className="text-xs uppercase tracking-[0.25em] text-cyan-400/80">
+        <p className="text-xs uppercase tracking-[0.25em] text-amber-400/80">
           {def.category}
         </p>
         <h1 className="page-title mt-2 flex items-center gap-3 text-3xl text-white md:text-4xl">
