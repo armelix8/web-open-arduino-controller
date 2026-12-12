@@ -1,7 +1,8 @@
 "use client";
 
-import { ControllerDashboard } from "@/components/controller/dashboard";
+import { ControllerPicker } from "@/components/controller/controller-picker";
 import { CustomCommands } from "@/components/controller/custom-commands";
+import { EmergencyStop } from "@/components/controller/emergency-stop";
 import { SerialTerminal } from "@/components/bluetooth/serial-terminal";
 import { useUiMode } from "@/lib/store/ui-mode";
 
@@ -18,12 +19,14 @@ export default function ControllerPage() {
           Controller
         </h1>
         <p className="mt-2 text-slate-400">
-          Grouped controls for lights, motors, outputs, and inputs. Tap ⓘ for a
-          quick explanation of any control.
+          Choose one controller to open its own page. Only that control appears
+          there — not the whole dashboard.
         </p>
       </div>
 
-      <ControllerDashboard />
+      <EmergencyStop />
+
+      <ControllerPicker />
 
       {mode === "advanced" && (
         <section className="space-y-3">
