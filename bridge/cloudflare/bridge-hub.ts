@@ -135,7 +135,7 @@ export class BridgeHub extends DurableObject {
     }
 
     return new Response(
-      `Web Open Arduino Controller Cloudflare bridge\nRooms: ${this.rooms.size}/${MAX_ROOMS}\n`,
+      `boardremote Cloudflare bridge\nRooms: ${this.rooms.size}/${MAX_ROOMS}\n`,
       { headers: { "Content-Type": "text/plain" } }
     );
   }

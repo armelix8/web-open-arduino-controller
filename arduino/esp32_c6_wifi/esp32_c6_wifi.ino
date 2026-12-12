@@ -1,5 +1,5 @@
 /*
- * ESP32-C6 Wi-Fi WebSocket bridge for Open Arduino Controller
+ * ESP32-C6 Wi-Fi WebSocket bridge for boardremote
  *
  * 1. Install "WebSockets" by Links2004 via Arduino Library Manager
  * 2. Set WIFI_SSID / WIFI_PASSWORD below
@@ -103,7 +103,7 @@ void setup() {
   delay(200);
 
   Serial.println();
-  Serial.println("Open Arduino Controller — ESP32-C6 Wi-Fi");
+  Serial.println("boardremote — ESP32-C6 Wi-Fi");
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   Serial.print("Connecting to Wi-Fi");

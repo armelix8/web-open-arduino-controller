@@ -103,7 +103,7 @@ const bridgePort = Number(process.env.BRIDGE_PORT || 3001);
 const nextPort = Number(process.env.NEXT_INTERNAL_PORT || publicPort + 2);
 
 console.log("");
-console.log("  Web Open Arduino Controller");
+console.log("  boardremote");
 console.log("  ---------------------");
 console.log(`  Local:    http://localhost:${publicPort}`);
 for (const ip of ips) {

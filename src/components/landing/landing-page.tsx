@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { BrandMark } from "@/components/brand/brand-mark";
 import styles from "./landing.module.css";
 
 type CompatResult = {
@@ -102,8 +103,8 @@ export function LandingPage() {
     <div className={styles.root}>
       <div className={styles.wrap}>
         <nav className={styles.nav} aria-label="Primary">
-          <a className={styles.brand} href="#top">
-            Open Arduino Controller
+          <a className={styles.brand} href="#top" aria-label="boardremote home">
+            <BrandMark withWordmark size="sm" />
           </a>
           <Link className={styles.btnGhost} href="/connect">
             Open the app
@@ -122,8 +123,11 @@ export function LandingPage() {
             <li />
           </ul>
 
+          <div className={styles.heroBrand}>
+            <BrandMark withWordmark size="lg" />
+          </div>
           <h1 className={styles.title}>
-            Control your Arduino from the browser.
+            Control any board from the browser.
           </h1>
           <p className={`${styles.lead} ${styles.muted}`}>
             Connect over USB, Bluetooth or Wi‑Fi. Send commands, read sensors and
@@ -336,8 +340,8 @@ export function LandingPage() {
 
         <footer className={styles.footer}>
           <p>
-            Open Arduino Controller is an independent project. Arduino is a
-            trademark of Arduino AG and is not affiliated with this site.
+            boardremote is an independent project. Arduino is a trademark of
+            Arduino AG and is not affiliated with this site.
           </p>
         </footer>
       </div>

@@ -17,6 +17,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useConnectionStore } from "@/lib/store/connection";
 import { ModeToggle } from "@/components/ui/mode-toggle";
+import { BrandMark } from "@/components/brand/brand-mark";
 
 const nav = [
   { href: "/connect", label: "Connect", icon: Plug },
@@ -64,13 +65,10 @@ export function Sidebar() {
       >
         <div className="border-b border-[var(--line)] px-5 py-6">
           <Link href="/" className="block" onClick={() => setOpen(false)}>
-            <div className="text-xs uppercase tracking-[0.2em] text-amber-400/80">
-              Open Arduino
+            <BrandMark withWordmark size="md" />
+            <div className="mt-2 text-sm text-[var(--muted)]">
+              Control any board from the browser.
             </div>
-            <div className="mt-1 font-[family-name:var(--font-display)] text-xl font-semibold text-white">
-              Controller
-            </div>
-            <div className="text-sm text-[var(--muted)]">Browser → board</div>
           </Link>
           <div className="mt-4 flex items-center gap-2 rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-xs">
             <span className={cn("h-2 w-2 rounded-full", statusColor[status])} />

@@ -28,19 +28,19 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Open Arduino Controller",
-  description:
-    "Control Arduino boards from your browser over USB, Bluetooth or Wi-Fi. No install needed.",
-  applicationName: "Open Arduino Controller",
+  title: "boardremote",
+  description: "Control any board from the browser.",
+  applicationName: "boardremote",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Open Arduino",
+    title: "boardremote",
   },
   icons: {
-    apple: [{ url: "/icons/icon-192.png", sizes: "180x180" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
     icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
       { url: "/icons/icon-192.png", sizes: "192x192" },
       { url: "/icons/icon-512.png", sizes: "512x512" },
     ],
