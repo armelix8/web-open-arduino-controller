@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Bluetooth, Cable, Unplug, Smartphone, Share2 } from "lucide-react";
+import { Bluetooth, Cable, Unplug, Smartphone, Share2, Wifi } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -45,8 +45,14 @@ const METHOD_INFO: Array<{
   },
   {
     emoji: "📡",
-    title: "Wi‑Fi",
-    desc: "Connect to your Arduino over a network.",
+    title: "ESP32 Wi‑Fi",
+    desc: "Enter the board IP on your Wi‑Fi (same network).",
+    hint: "wifi",
+  },
+  {
+    emoji: "☁️",
+    title: "Remote share",
+    desc: "Join a room shared from a desktop USB/BLE host.",
   },
 ];
 
@@ -78,6 +84,12 @@ export function ConnectionPanel() {
   const setBridgeUrl = useConnectionStore((s) => s.setBridgeUrl);
   const bridgeRoom = useConnectionStore((s) => s.bridgeRoom);
   const setBridgeRoom = useConnectionStore((s) => s.setBridgeRoom);
+  const wifiHost = useConnectionStore((s) => s.wifiHost);
+  const setWifiHost = useConnectionStore((s) => s.setWifiHost);
+  const wifiPort = useConnectionStore((s) => s.wifiPort);
+  const setWifiPort = useConnectionStore((s) => s.setWifiPort);
+  const wifiRecentHosts = useConnectionStore((s) => s.wifiRecentHosts);
+  const refreshWifiRecents = useConnectionStore((s) => s.refreshWifiRecents);
   const sharing = useConnectionStore((s) => s.sharing);
   const remotePeers = useConnectionStore((s) => s.remotePeers);
   const hostOnline = useConnectionStore((s) => s.hostOnline);
@@ -93,15 +105,16 @@ export function ConnectionPanel() {
   useEffect(() => {
     initSupport();
     rehydrate();
+    refreshWifiRecents();
     setReady(true);
-  }, [initSupport, rehydrate]);
+  }, [initSupport, rehydrate, refreshWifiRecents]);
 
   const isIos = !!support?.ios;
 
   useEffect(() => {
     if (status !== "disconnected" || sharing) return;
-    // iPhone / iPad: always Remote (no mode tab). Desktop: never leave Remote selected.
-    if (isIos && transportKind !== "bridge") {
+    // iPhone / iPad: Remote or ESP32 Wi‑Fi. Desktop: don't leave Remote selected by default.
+    if (isIos && transportKind !== "bridge" && transportKind !== "wifi") {
       setTransportKind("bridge");
     } else if (!isIos && transportKind === "bridge") {
       setTransportKind("ble");
@@ -147,14 +160,26 @@ export function ConnectionPanel() {
     }
   }
 
-  // Remote is automatic on iPhone — never show it as a desktop transport tab.
   const modes: Array<{
     kind: TransportKind;
     label: string;
     enabled: boolean;
-    icon: "ble" | "classic" | "serial";
+    icon: "ble" | "classic" | "serial" | "wifi" | "remote";
   }> = isIos
-    ? []
+    ? [
+        {
+          kind: "wifi",
+          label: "ESP32 Wi‑Fi",
+          enabled: !!support?.wifi,
+          icon: "wifi",
+        },
+        {
+          kind: "bridge",
+          label: "Remote",
+          enabled: !!support?.bridge,
+          icon: "remote",
+        },
+      ]
     : [
         { kind: "ble", label: "BLE", enabled: !!support?.ble, icon: "ble" },
         {
@@ -169,6 +194,12 @@ export function ConnectionPanel() {
           enabled: !!support?.serial,
           icon: "serial",
         },
+        {
+          kind: "wifi",
+          label: "ESP32 Wi‑Fi",
+          enabled: !!support?.wifi,
+          icon: "wifi",
+        },
       ];
 
   const connectDisabled =
@@ -178,6 +209,8 @@ export function ConnectionPanel() {
     (transportKind === "ble" && !support?.ble) ||
     (transportKind === "classic-bt" && !support?.classicBt) ||
     (transportKind === "web-serial" && !support?.serial) ||
+    (transportKind === "wifi" && !support?.wifi) ||
+    (transportKind === "wifi" && !wifiHost.trim()) ||
     (transportKind === "bridge" && !support?.bridge) ||
     (transportKind === "bridge" && !bridgeRoom);
 
@@ -186,7 +219,8 @@ export function ConnectionPanel() {
     device?.transport !== "bridge" &&
     (transportKind === "ble" ||
       transportKind === "web-serial" ||
-      transportKind === "classic-bt");
+      transportKind === "classic-bt" ||
+      transportKind === "wifi");
 
   return (
     <Card>
@@ -284,6 +318,8 @@ export function ConnectionPanel() {
                 {m.icon === "ble" && <Bluetooth size={14} />}
                 {m.icon === "classic" && <Bluetooth size={14} />}
                 {m.icon === "serial" && <Cable size={14} />}
+                {m.icon === "wifi" && <Wifi size={14} />}
+                {m.icon === "remote" && <Smartphone size={14} />}
                 {m.label}
                 {m.kind === "web-serial" && (
                   <span className="ml-1 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
@@ -317,6 +353,69 @@ export function ConnectionPanel() {
                 </div>
               </div>
             ))}
+          </div>
+        )}
+
+        {transportKind === "wifi" && (
+          <div className="space-y-3 rounded-md border border-[var(--line)] bg-[var(--surface)] px-4 py-3">
+            <div className="space-y-2">
+              <Label>ESP32 IP address</Label>
+              <Input
+                value={wifiHost}
+                onChange={(e) => setWifiHost(e.target.value)}
+                placeholder="e.g. 192.168.1.42"
+                inputMode="decimal"
+                autoCapitalize="off"
+                autoCorrect="off"
+                disabled={status === "connected" || status === "connecting"}
+              />
+              <p className="text-xs text-[var(--muted)]">
+                Flash the ESP32‑C6 Wi‑Fi sketch, join the same network, then enter
+                the IP printed on the serial monitor (port {wifiPort}, path /ws).
+              </p>
+            </div>
+            {wifiRecentHosts.length > 0 && (
+              <div className="space-y-2">
+                <div className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+                  Recent boards
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {wifiRecentHosts.map((host) => (
+                    <Button
+                      key={host}
+                      type="button"
+                      size="sm"
+                      variant={wifiHost === host ? "default" : "secondary"}
+                      disabled={status === "connected" || status === "connecting"}
+                      onClick={() => setWifiHost(host)}
+                    >
+                      {host}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {mode === "advanced" && (
+              <div className="space-y-2">
+                <Label>WebSocket port</Label>
+                <Input
+                  type="number"
+                  min={1}
+                  max={65535}
+                  value={wifiPort}
+                  onChange={(e) => setWifiPort(Number(e.target.value))}
+                  disabled={status === "connected" || status === "connecting"}
+                />
+              </div>
+            )}
+            {ready &&
+              typeof window !== "undefined" &&
+              window.location.protocol === "https:" && (
+                <p className="text-xs text-amber-200">
+                  HTTPS pages cannot open ws:// to a LAN IP. Use http://localhost
+                  or http://&lt;this-pc-lan-ip&gt;:3000 on the same Wi‑Fi.
+                </p>
+              )}
           </div>
         )}
 
@@ -436,6 +535,8 @@ export function ConnectionPanel() {
             <Button onClick={handleConnect} disabled={connectDisabled}>
               {transportKind === "bridge" ? (
                 <Smartphone size={16} />
+              ) : transportKind === "wifi" ? (
+                <Wifi size={16} />
               ) : (
                 <Bluetooth size={16} />
               )}
@@ -443,7 +544,9 @@ export function ConnectionPanel() {
                 ? "Connecting…"
                 : transportKind === "bridge"
                   ? "Connect Remote"
-                  : "Scan & Connect"}
+                  : transportKind === "wifi"
+                    ? "Connect to IP"
+                    : "Scan & Connect"}
             </Button>
           )}
           <Badge className="self-center capitalize">{status}</Badge>

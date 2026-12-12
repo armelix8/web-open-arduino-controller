@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import {
   BridgeTransport,
+  WifiTransport,
   createTransport,
   detectBrowserSupport,
   type ConnectionStatus,
@@ -39,6 +40,9 @@ interface ConnectionStore {
   connectedDurationMs: number;
   bridgeUrl: string;
   bridgeRoom: string;
+  wifiHost: string;
+  wifiPort: number;
+  wifiRecentHosts: string[];
   sharing: boolean;
   remotePeers: number;
   hostOnline: boolean;
@@ -46,6 +50,9 @@ interface ConnectionStore {
   setTransportKind: (kind: TransportKind) => void;
   setBridgeUrl: (url: string) => void;
   setBridgeRoom: (room: string) => void;
+  setWifiHost: (host: string) => void;
+  setWifiPort: (port: number) => void;
+  refreshWifiRecents: () => void;
   setAutoScroll: (v: boolean) => void;
   setAutomationRules: (rules: AutomationRuleLike[]) => void;
   initSupport: () => void;
@@ -197,6 +204,9 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
   connectedDurationMs: 0,
   bridgeUrl: "ws://localhost:3000/bridge",
   bridgeRoom: "",
+  wifiHost: "",
+  wifiPort: WifiTransport.defaultPort(),
+  wifiRecentHosts: [],
   sharing: false,
   remotePeers: 0,
   hostOnline: false,
@@ -211,6 +221,10 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
     set({
       bridgeRoom: room.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12),
     }),
+  setWifiHost: (host) => set({ wifiHost: host }),
+  setWifiPort: (port) =>
+    set({ wifiPort: Number.isFinite(port) && port > 0 ? Math.floor(port) : WifiTransport.defaultPort() }),
+  refreshWifiRecents: () => set({ wifiRecentHosts: WifiTransport.loadRecentHosts() }),
   setAutoScroll: (v) => set({ autoScroll: v }),
   setAutomationRules: (rules) => set({ automationRules: rules }),
 
@@ -222,6 +236,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
     // Refresh same-origin /bridge URL when idle (fixes stale :3001 URLs)
     if (!live) {
       patch.bridgeUrl = defaultBridgeUrl();
+      patch.wifiRecentHosts = WifiTransport.loadRecentHosts();
       if (support.ios) patch.transportKind = "bridge";
     }
     set(patch);
@@ -245,7 +260,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
 
   connect: async () => {
     const rt = runtime();
-    const { transportKind, bridgeUrl, bridgeRoom } = get();
+    const { transportKind, bridgeUrl, bridgeRoom, wifiHost, wifiPort } = get();
     if (rt.transport) {
       await rt.transport.disconnect();
       rt.unsubscribers.forEach((u) => u());
@@ -273,6 +288,13 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
           autoReconnect: true,
           deviceName: clientLabel(),
         });
+      } else if (transportKind === "wifi") {
+        await transport.connect({
+          host: wifiHost,
+          port: wifiPort,
+          autoReconnect: true,
+        });
+        set({ wifiRecentHosts: WifiTransport.loadRecentHosts() });
       } else {
         await transport.connect({ autoReconnect: true });
       }
@@ -329,7 +351,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
     const rt = runtime();
     const { status, device, bridgeUrl, bridgeRoom } = get();
     if (status !== "connected" || !device) {
-      throw new Error("Connect BLE / Classic BT / Serial on this desktop first");
+      throw new Error("Connect BLE / Classic BT / Serial / Wi‑Fi on this desktop first");
     }
     if (device.transport === "bridge") {
       throw new Error(

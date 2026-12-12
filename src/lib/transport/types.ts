@@ -6,7 +6,12 @@ export type ConnectionStatus =
   | "reconnecting"
   | "error";
 
-export type TransportKind = "ble" | "web-serial" | "classic-bt" | "bridge";
+export type TransportKind =
+  | "ble"
+  | "web-serial"
+  | "classic-bt"
+  | "bridge"
+  | "wifi";
 
 export interface DeviceInfo {
   id: string;
