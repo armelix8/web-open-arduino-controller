@@ -151,7 +151,7 @@ export function VoicePanel() {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 px-3 py-2 text-xs text-slate-300">
+        <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-xs text-slate-300">
           {useKeyboardMic
             ? keyboardDictationHint()
             : "Uses browser speech. On iPhone, the keyboard mic is used instead."}

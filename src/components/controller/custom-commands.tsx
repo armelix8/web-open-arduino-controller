@@ -78,7 +78,7 @@ export function CustomCommands() {
               onCreate({
                 name: String(fd.get("name") || ""),
                 command: String(fd.get("command") || ""),
-                color: String(fd.get("color") || "#22d3ee"),
+                color: String(fd.get("color") || "#ffb020"),
                 icon: String(fd.get("icon") || "zap"),
                 shortcut: String(fd.get("shortcut") || ""),
               });
@@ -95,7 +95,7 @@ export function CustomCommands() {
             </div>
             <div>
               <Label>Color</Label>
-              <Input className="mt-1" type="color" name="color" defaultValue="#22d3ee" />
+              <Input className="mt-1" type="color" name="color" defaultValue="#ffb020" />
             </div>
             <div>
               <Label>Icon</Label>

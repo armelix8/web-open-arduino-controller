@@ -99,7 +99,7 @@ const httpServer = createServer((req, res) => {
   }
   res.writeHead(200, { "Content-Type": "text/plain" });
   res.end(
-    `Web Open Arduino Controller multi-tenant bridge\nRooms: ${rooms.size}/${MAX_ROOMS}\n`
+    `boardremote multi-tenant bridge\nRooms: ${rooms.size}/${MAX_ROOMS}\n`
   );
 });
 
@@ -288,7 +288,7 @@ wss.on("connection", (ws) => {
 });
 
 httpServer.listen(PORT, "0.0.0.0", () => {
-  console.log(`Web Open Arduino Controller bridge listening on ws://0.0.0.0:${PORT}`);
+  console.log(`boardremote bridge listening on ws://0.0.0.0:${PORT}`);
   console.log(
     `Multi-tenant rooms (max ${MAX_ROOMS}), ${MAX_REMOTES} remotes/room`
   );

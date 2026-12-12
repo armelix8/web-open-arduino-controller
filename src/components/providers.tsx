@@ -22,7 +22,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         toastOptions={{
           classNames: {
             toast:
-              "bg-slate-900/95 border border-white/10 text-white backdrop-blur",
+              "bg-[var(--surface)] border border-[var(--line)] text-white",
           },
         }}
       />

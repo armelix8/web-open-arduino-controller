@@ -1,4 +1,4 @@
-# Web Open Arduino Controller
+# boardremote
 
 Progressive Web App for controlling Arduino over **BLE**, **Classic Bluetooth**, **USB Serial**, and a **Wi‑Fi remote bridge**.
 

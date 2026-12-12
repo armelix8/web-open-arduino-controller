@@ -33,14 +33,14 @@ export function InfoHint({
           setOpen((v) => !v);
         }}
         onBlur={() => setOpen(false)}
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-slate-400 transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
+        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-slate-400 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50"
       >
         <Info size={14} />
       </button>
       {open && (
         <span
           role="tooltip"
-          className="absolute left-1/2 top-6 z-30 w-56 -translate-x-1/2 rounded-lg border border-white/10 bg-slate-900/95 px-3 py-2 text-xs font-normal leading-snug text-slate-200 shadow-xl shadow-black/40 backdrop-blur"
+          className="absolute left-1/2 top-6 z-30 w-56 -translate-x-1/2 rounded-md border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-xs font-normal leading-snug text-[var(--foreground)]"
         >
           {text}
         </span>

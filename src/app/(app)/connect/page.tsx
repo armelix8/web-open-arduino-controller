@@ -16,7 +16,7 @@ export default function ConnectPage() {
 
       <div>
 
-        <p className="text-xs uppercase tracking-[0.25em] text-cyan-400/80">
+        <p className="text-xs uppercase tracking-[0.25em] text-amber-400/80">
 
           Connectivity
 

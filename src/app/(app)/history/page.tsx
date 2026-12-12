@@ -14,7 +14,7 @@ export default function HistoryPage() {
     <div className="space-y-6">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[0.25em] text-cyan-400/80">
+          <p className="text-xs uppercase tracking-[0.25em] text-amber-400/80">
             Logs
           </p>
           <h1 className="page-title mt-2 text-3xl text-white md:text-4xl">
@@ -47,7 +47,7 @@ export default function HistoryPage() {
               <span
                 className={
                   e.direction === "tx"
-                    ? "text-cyan-300"
+                    ? "text-amber-300"
                     : e.direction === "rx"
                       ? "text-emerald-300"
                       : "text-amber-300"

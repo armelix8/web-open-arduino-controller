@@ -1,6 +1,6 @@
 export function Sparkline({
   points,
-  color = "#22d3ee",
+  color = "#ffb020",
 }: {
   points: number[];
   color?: string;
