@@ -86,6 +86,10 @@ Open: `https://YOUR_PUBLIC_IP`
 
 `deploy/nginx.conf` terminates TLS, serves the app, and proxies `wss://…/bridge` to the multi-tenant bridge service.
 
+### Cloudflare Workers
+
+The free Workers deploy uses OpenNext for the Next.js app and a **Durable Object** (`BridgeHub`) for `wss://…/bridge` (same protocol as `bridge/server.mjs`). No separate Node bridge process is required on Cloudflare.
+
 ## 6. Security checklist
 
 - [ ] HTTPS only (HTTP redirects)

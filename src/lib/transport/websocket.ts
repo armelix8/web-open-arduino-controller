@@ -169,7 +169,7 @@ export class BridgeTransport extends BaseTransport {
         socket.close();
         finish(
           new Error(
-            `Cannot reach bridge at ${this.url}. Restart with npm run dev (starts the /bridge proxy) or run npm run bridge.`
+            `Cannot reach bridge at ${this.url}. On Cloudflare the share bridge is at the same origin /bridge. Locally run npm run dev (starts the /bridge proxy) or npm run bridge.`
           )
         );
       }, 8000);
@@ -214,7 +214,7 @@ export class BridgeTransport extends BaseTransport {
         if (!settled) {
           finish(
             new Error(
-              `Cannot reach bridge at ${this.url}. Restart with npm run dev (starts the /bridge proxy) or run npm run bridge.`
+              `Cannot reach bridge at ${this.url}. On Cloudflare the share bridge is at the same origin /bridge. Locally run npm run dev (starts the /bridge proxy) or npm run bridge.`
             )
           );
           return;
