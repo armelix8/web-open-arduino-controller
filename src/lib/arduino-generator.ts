@@ -73,7 +73,7 @@ export function generateArduinoSketch(options: {
   return `/*
  * Auto-generated sketch for ${module.toUpperCase()}
  * Protocol: text commands ending with newline
- * Compatible with Web Open Arduino Controller PWA
+ * Compatible with boardremote
  */
 ${includes.join("\n")}
 

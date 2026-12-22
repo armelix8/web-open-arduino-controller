@@ -42,9 +42,9 @@ export function JoystickPanel() {
             setJoy({ x: 128, y: 128 });
             if (connected) fire(PROTOCOL_COMMANDS.joystick(128, 128));
           }}
-          className="relative mx-auto aspect-square w-48 cursor-crosshair touch-none rounded-full border border-cyan-400/30 bg-gradient-to-br from-slate-900 to-slate-800 shadow-inner"
+          className="relative mx-auto aspect-square w-48 cursor-crosshair touch-none rounded-full border border-amber-400/30 bg-[var(--surface)]"
         >
-          <div className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.6)]" />
+          <div className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400" />
         </div>
         <div className="mt-3 text-center font-mono text-xs text-slate-400">
           X={joy.x} · Y={joy.y}

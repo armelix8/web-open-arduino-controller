@@ -24,7 +24,7 @@ export function ServoPanel() {
       <CardContent className="space-y-4">
         <div className="flex justify-between text-sm text-slate-400">
           <span>Position</span>
-          <span className="text-cyan-300">{servo}°</span>
+          <span className="text-amber-300">{servo}°</span>
         </div>
         <Slider
           min={0}

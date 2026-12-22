@@ -79,7 +79,7 @@ export function SerialTerminal() {
               <span
                 className={
                   e.direction === "tx"
-                    ? "text-cyan-300"
+                    ? "text-amber-300"
                     : e.direction === "rx"
                       ? "text-emerald-300"
                       : "text-amber-300"
